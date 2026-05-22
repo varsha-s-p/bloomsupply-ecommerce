@@ -4,7 +4,6 @@ import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import ProtectedRoute from './components/ProtectedRoute';
 
-import TopBanner from './components/layout/TopBanner';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import MobileBottomNav from './components/layout/MobileBottomNav';
@@ -32,7 +31,6 @@ import AdminUsers from './pages/admin/AdminUsers';
 
 const PublicLayout = ({ children }) => (
   <div className="min-h-screen flex flex-col">
-    <TopBanner />
     <Header />
     <main className="flex-1">{children}</main>
     <Footer />

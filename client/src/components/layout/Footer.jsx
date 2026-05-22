@@ -60,7 +60,7 @@ const Footer = () => {
             <div className="flex flex-col gap-4">
               <div className="flex items-start gap-3 text-sm text-white/40">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
-                <span>Mumbai, Maharashtra, India</span>
+                <span>Bengaluru, Karnataka, India</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-white/40">
                 <Phone size={16} className="shrink-0" />

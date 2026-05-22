@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Product = require('../models/Product');
 
 exports.getProducts = async (req, res) => {
@@ -7,8 +8,17 @@ exports.getProducts = async (req, res) => {
     let query = { isAvailable: true };
 
     if (category) {
-      const categories = category.split(',');
-      query.category = { $in: categories };
+      const categories = category.split(',').map(id => {
+        try {
+          return new mongoose.Types.ObjectId(id);
+        } catch (e) {
+          return null;
+        }
+      }).filter(id => id !== null);
+      
+      if (categories.length > 0) {
+        query.category = { $in: categories };
+      }
     }
 
     if (minPrice || maxPrice) {

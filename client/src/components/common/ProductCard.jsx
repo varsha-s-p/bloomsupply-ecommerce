@@ -73,11 +73,8 @@ const ProductCard = ({ product }) => {
             </p>
           </div>
 
-          <div className="mt-5 flex items-baseline gap-2.5">
-            <span className="font-medium text-lg text-primary">{formatCurrency(product.price)}</span>
-            {product.mrp && product.mrp > product.price && (
-              <span className="text-sm text-text-muted line-through">{formatCurrency(product.mrp)}</span>
-            )}
+          <div className="mt-5">
+            <span className="font-medium text-lg text-primary">₹20 - ₹30</span>
           </div>
         </div>
       </div>

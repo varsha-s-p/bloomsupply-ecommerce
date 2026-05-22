@@ -77,7 +77,7 @@ const seedDB = async () => {
     const catMap = {};
     categories.forEach(c => { catMap[c.slug] = c._id; });
 
-    const products = await Product.insertMany([
+    const rawProducts = [
       {
         name: 'Heritage Crimson Rose Bunch',
         description: 'A stunning bunch of 12 premium crimson roses, hand-picked for maximum freshness. Deep velvety petals with a natural sheen. Perfect for anniversaries and romantic gestures.',
@@ -358,7 +358,21 @@ const seedDB = async () => {
         reviewCount: 36,
         createdBy: admin._id
       }
-    ]);
+    ];
+
+    // Set random price between 20-30 and filter out non-flower categories (indoor-plants)
+    const productsToInsert = rawProducts
+      .filter(p => p.category !== catMap['indoor-plants'])
+      .map(p => {
+        const randomPrice = Math.floor(Math.random() * 11) + 20; // 20 - 30
+        p.price = randomPrice;
+        p.mrp = randomPrice + Math.floor(Math.random() * 11) + 5; // small mrp above price
+        // keep only the first image (flower image) to ensure flower-only imagery
+        if (p.images && p.images.length > 0) p.images = [p.images[0]];
+        return p;
+      });
+
+    const products = await Product.insertMany(productsToInsert);
 
     console.log(`Created ${products.length} products.`);
 

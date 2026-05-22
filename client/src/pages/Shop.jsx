@@ -97,6 +97,7 @@ const Shop = () => {
             {search ? `Results for "${search}"` : badge ? `${badge.charAt(0).toUpperCase() + badge.slice(1)} Products` : 'Shop All'}
           </h1>
           {total > 0 && <p className="text-base text-text-secondary mt-2">{total} products found</p>}
+          <p className="text-sm text-text-secondary mt-1">All prices shown are within the ₹20 - ₹30 range.</p>
         </div>
       </div>
 

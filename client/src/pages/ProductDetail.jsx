@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ShoppingCart, Minus, Plus, ChevronRight, Star, Truck, Shield, RotateCcw } from 'lucide-react';
 import { getProductById, getRelatedProducts } from '../utils/api';
-import { formatCurrency, getDiscount } from '../utils/formatCurrency';
+import { formatCurrency } from '../utils/formatCurrency';
 import { useCart } from '../context/CartContext';
 import ProductCard from '../components/common/ProductCard';
 import Loader from '../components/common/Loader';
@@ -48,8 +48,6 @@ const ProductDetail = () => {
 
   if (loading) return <Loader size="lg" text="Loading product..." />;
   if (!product) return <div className="text-center py-20 text-text-muted">Product not found</div>;
-
-  const discount = getDiscount(product.mrp, product.price);
 
   return (
     <div className="min-h-screen bg-surface">
@@ -104,14 +102,8 @@ const ProductDetail = () => {
               <span className="text-sm text-text-muted">({product.reviewCount} reviews)</span>
             </div>
 
-            <div className="flex items-baseline gap-3 mb-6">
-              <span className="text-3xl font-bold text-primary">{formatCurrency(product.price)}</span>
-              {product.mrp && product.mrp > product.price && (
-                <>
-                  <span className="text-lg text-text-muted line-through">{formatCurrency(product.mrp)}</span>
-                  <span className="text-sm font-semibold text-success bg-success/10 px-2 py-0.5 rounded">-{discount}%</span>
-                </>
-              )}
+            <div className="flex items-center gap-3 mb-6">
+              <span className="text-3xl font-bold text-primary">₹20 - ₹30</span>
             </div>
 
             <p className="text-text-secondary text-sm leading-relaxed mb-8">{product.description}</p>
